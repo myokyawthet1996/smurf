@@ -1,3 +1,25 @@
+import VpnClient from "@/components/vpn-client";
+
 export default function Home() {
-  return <></>;
+  return (
+    <main className="min-h-screen w-full bg-background">
+      <div className="container mx-auto px-4 py-8 md:py-12">
+        <header className="text-center mb-8 md:mb-12">
+          <h1 className="text-4xl md:text-5xl font-bold text-primary font-headline tracking-tight">
+            StealthySurf
+          </h1>
+          <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
+            Your secure and private gateway to the internet. Connect to one of our
+            free servers and browse with confidence.
+          </p>
+        </header>
+
+        <VpnClient />
+
+        <footer className="text-center mt-12 text-sm text-muted-foreground">
+          <p>&copy; {new Date().getFullYear()} StealthySurf. All Rights Reserved.</p>
+        </footer>
+      </div>
+    </main>
+  );
 }
