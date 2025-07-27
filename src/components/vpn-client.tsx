@@ -80,7 +80,7 @@ export default function VpnClient() {
         if (!ipResponse.ok) throw new Error('Failed to fetch IP');
         const { ip } = await ipResponse.json();
 
-        const geoResponse = await fetch(`http://ip-api.com/json/${ip}`);
+        const geoResponse = await fetch(`https://ip-api.com/json/${ip}`);
         if (!geoResponse.ok) throw new Error('Failed to fetch Geolocation data');
         const geoData = await geoResponse.json();
         
