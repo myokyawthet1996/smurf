@@ -80,16 +80,21 @@ export default function VpnClient() {
         if (!ipResponse.ok) throw new Error('Failed to fetch IP');
         const { ip } = await ipResponse.json();
 
-        const geoResponse = await fetch(`https://ipapi.co/${ip}/json/`);
+        const geoResponse = await fetch(`http://ip-api.com/json/${ip}`);
         if (!geoResponse.ok) throw new Error('Failed to fetch Geolocation data');
         const geoData = await geoResponse.json();
         
-        setIpInfo({
-          ip: ip,
-          city: geoData.city || 'N/A',
-          region: geoData.region || 'N/A',
-          country_name: geoData.country_name || 'N/A',
-        });
+        if (geoData.status === 'success') {
+            setIpInfo({
+              ip: ip,
+              city: geoData.city || 'N/A',
+              region: geoData.regionName || 'N/A',
+              country_name: geoData.country || 'N/A',
+            });
+        } else {
+            throw new Error('Failed to get location from IP.');
+        }
+
       } catch (error) {
         console.error("Failed to fetch IP info:", error);
         setIpInfo({ ip: 'Unavailable', city: 'N/A', region: 'N/A', country_name: 'N/A' });
