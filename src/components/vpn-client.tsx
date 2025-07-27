@@ -33,6 +33,7 @@ import { useToast } from "@/hooks/use-toast";
 import { getSecurityAnalysis } from "@/app/actions";
 import type { AnalyzeServerSecurityOutput } from "@/ai/flows/analyze-server-security";
 import { cn } from "@/lib/utils";
+import ConnectingAnimation from "./connecting-animation";
 
 type Server = {
   id: number;
@@ -100,7 +101,7 @@ export default function VpnClient() {
         title: "Connected!",
         description: `You are now securely connected to ${server.name}.`,
       });
-    }, 1500);
+    }, 2500);
   };
 
   const handleDisconnect = () => {
@@ -143,7 +144,7 @@ export default function VpnClient() {
 
   return (
     <div className="space-y-8">
-      <Card className="shadow-lg border-primary/20">
+      <Card className="shadow-lg border-primary/20 bg-card/80 backdrop-blur-sm">
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
             <CardTitle className="flex items-center gap-2">
@@ -156,7 +157,7 @@ export default function VpnClient() {
                 : "You are not connected to a VPN."}
             </CardDescription>
           </div>
-          <Badge variant={connectedServer ? "default" : "secondary"} className="text-sm">
+          <Badge variant={connectedServer ? "default" : "secondary"} className={cn("text-sm", connectedServer && "bg-accent text-accent-foreground")}>
             {connectedServer ? "SECURE" : "UNSECURED"}
           </Badge>
         </CardHeader>
@@ -165,7 +166,7 @@ export default function VpnClient() {
             <div className="space-y-1">
               <p className="text-sm font-medium text-muted-foreground">IP Address</p>
               {isLoadingIp ? (
-                <Skeleton className="h-6 w-36" />
+                <Skeleton className="h-6 w-36 bg-background/50" />
               ) : (
                 <p className="text-xl font-bold font-mono">
                   {connectedServer ? connectedServer.ip : ipInfo?.ip}
@@ -175,7 +176,7 @@ export default function VpnClient() {
             <div className="space-y-1">
               <p className="text-sm font-medium text-muted-foreground">Location</p>
               {isLoadingIp ? (
-                <Skeleton className="h-6 w-48" />
+                <Skeleton className="h-6 w-48 bg-background/50" />
               ) : (
                 <p className="text-xl font-bold">
                   {connectedServer
@@ -195,7 +196,7 @@ export default function VpnClient() {
         )}
       </Card>
 
-      <Card className="shadow-lg">
+      <Card className="shadow-lg bg-card/80 backdrop-blur-sm">
         <CardHeader>
           <CardTitle>Available Servers</CardTitle>
           <CardDescription>
@@ -262,11 +263,7 @@ export default function VpnClient() {
                             onClick={() => handleConnect(server)}
                             disabled={!!connectedServer || connectingServerId !== null}
                           >
-                            {connectingServerId === server.id ? (
-                              <Icons.Loader className="mr-2 h-4 w-4 animate-spin" />
-                            ) : (
-                              <Icons.Zap className="mr-2 h-4 w-4" />
-                            )}
+                            <Icons.Zap className="mr-2 h-4 w-4" />
                             Connect
                           </Button>
                         )}
@@ -279,6 +276,13 @@ export default function VpnClient() {
           </div>
         </CardContent>
       </Card>
+
+       <Dialog open={!!connectingServerId}>
+        <DialogContent className="sm:max-w-md bg-transparent border-none shadow-none flex items-center justify-center">
+            <ConnectingAnimation />
+        </DialogContent>
+      </Dialog>
+
 
       <Dialog open={!!analysisResult} onOpenChange={() => { setAnalysisResult(null); setAnalyzingServer(null); }}>
         <DialogContent className="sm:max-w-[425px]">
