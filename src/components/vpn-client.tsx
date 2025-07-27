@@ -76,10 +76,20 @@ export default function VpnClient() {
     const fetchIp = async () => {
       setIsLoadingIp(true);
       try {
-        const response = await fetch("https://ipapi.co/json/");
-        if (!response.ok) throw new Error('Failed to fetch IP');
-        const data = await response.json();
-        setIpInfo(data);
+        const ipResponse = await fetch("https://api.ipify.org?format=json");
+        if (!ipResponse.ok) throw new Error('Failed to fetch IP');
+        const { ip } = await ipResponse.json();
+
+        const geoResponse = await fetch(`https://ipapi.co/${ip}/json/`);
+        if (!geoResponse.ok) throw new Error('Failed to fetch Geolocation data');
+        const geoData = await geoResponse.json();
+        
+        setIpInfo({
+          ip: ip,
+          city: geoData.city || 'N/A',
+          region: geoData.region || 'N/A',
+          country_name: geoData.country_name || 'N/A',
+        });
       } catch (error) {
         console.error("Failed to fetch IP info:", error);
         setIpInfo({ ip: 'Unavailable', city: 'N/A', region: 'N/A', country_name: 'N/A' });
@@ -89,7 +99,7 @@ export default function VpnClient() {
     };
 
     fetchIp();
-  }, []);
+  }, [connectedServer]);
 
   const handleConnect = (server: Server) => {
     setConnectingServerId(server.id);
