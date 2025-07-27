@@ -47,9 +47,7 @@ type Server = {
 
 type IpInfo = {
   ip: string;
-  city: string;
-  region: string;
-  country_name: string;
+  location: string;
 };
 
 const mockServers: Server[] = [
@@ -71,43 +69,19 @@ export default function VpnClient() {
   const [analysisResult, setAnalysisResult] = useState<AnalyzeServerSecurityOutput | null>(null);
   const [analyzingServer, setAnalyzingServer] = useState<Server | null>(null);
 
-
   useEffect(() => {
     const fetchIp = async () => {
       setIsLoadingIp(true);
       try {
-        // First, get the IP address
-        const ipResponse = await fetch("https://api.ipify.org?format=json");
-        if (!ipResponse.ok) {
+        const response = await fetch("https://api.ipify.org?format=json");
+        if (!response.ok) {
           throw new Error('Failed to fetch IP address');
         }
-        const { ip } = await ipResponse.json();
-
-        // Then, get the geolocation data for that IP
-        try {
-          const geoResponse = await fetch(`https://ip-api.com/json/${ip}`);
-          if (!geoResponse.ok) {
-             throw new Error('Geolocation fetch failed');
-          }
-          const geoData = await geoResponse.json();
-          if (geoData.status === 'success') {
-            setIpInfo({
-              ip: geoData.query,
-              city: geoData.city || 'N/A',
-              region: geoData.regionName || 'N/A',
-              country_name: geoData.country || 'N/A',
-            });
-          } else {
-            throw new Error('Failed to get location from IP.');
-          }
-        } catch (geoError) {
-          console.error("Failed to fetch geo info:", geoError);
-          // If geo fetch fails, at least show the IP
-          setIpInfo({ ip: ip, city: 'N/A', region: 'N/A', country_name: 'N/A' });
-        }
+        const data = await response.json();
+        setIpInfo({ ip: data.ip, location: 'Your Location' });
       } catch (error) {
         console.error("Failed to fetch IP info:", error);
-        setIpInfo({ ip: 'Unavailable', city: 'N/A', region: 'N/A', country_name: 'N/A' });
+        setIpInfo({ ip: 'Unavailable', location: 'Unknown' });
       } finally {
         setIsLoadingIp(false);
       }
@@ -206,7 +180,7 @@ export default function VpnClient() {
                 <p className="text-xl font-bold">
                   {connectedServer
                     ? connectedServer.location
-                    : `${ipInfo?.city}, ${ipInfo?.country_name}`}
+                    : ipInfo?.location}
                 </p>
               )}
             </div>
