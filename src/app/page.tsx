@@ -3,7 +3,7 @@ import VpnClient from "@/components/vpn-client";
 export default function Home() {
   return (
     <main className="min-h-screen w-full bg-background relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-gray-800 to-blue-900 opacity-70" />
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-400 via-blue-700 to-blue-900" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent to-background" />
       <div className="container mx-auto px-4 py-8 md:py-12 relative z-10">
         <header className="text-center mb-8 md:mb-12">
