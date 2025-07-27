@@ -76,25 +76,35 @@ export default function VpnClient() {
     const fetchIp = async () => {
       setIsLoadingIp(true);
       try {
+        // First, get the IP address
         const ipResponse = await fetch("https://api.ipify.org?format=json");
-        if (!ipResponse.ok) throw new Error('Failed to fetch IP');
+        if (!ipResponse.ok) {
+          throw new Error('Failed to fetch IP address');
+        }
         const { ip } = await ipResponse.json();
 
-        const geoResponse = await fetch(`https://ip-api.com/json/${ip}`);
-        if (!geoResponse.ok) throw new Error('Failed to fetch Geolocation data');
-        const geoData = await geoResponse.json();
-        
-        if (geoData.status === 'success') {
+        // Then, get the geolocation data for that IP
+        try {
+          const geoResponse = await fetch(`https://ip-api.com/json/${ip}`);
+          if (!geoResponse.ok) {
+             throw new Error('Geolocation fetch failed');
+          }
+          const geoData = await geoResponse.json();
+          if (geoData.status === 'success') {
             setIpInfo({
-              ip: ip,
+              ip: geoData.query,
               city: geoData.city || 'N/A',
               region: geoData.regionName || 'N/A',
               country_name: geoData.country || 'N/A',
             });
-        } else {
+          } else {
             throw new Error('Failed to get location from IP.');
+          }
+        } catch (geoError) {
+          console.error("Failed to fetch geo info:", geoError);
+          // If geo fetch fails, at least show the IP
+          setIpInfo({ ip: ip, city: 'N/A', region: 'N/A', country_name: 'N/A' });
         }
-
       } catch (error) {
         console.error("Failed to fetch IP info:", error);
         setIpInfo({ ip: 'Unavailable', city: 'N/A', region: 'N/A', country_name: 'N/A' });
