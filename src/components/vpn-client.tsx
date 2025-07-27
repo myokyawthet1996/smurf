@@ -279,6 +279,12 @@ export default function VpnClient() {
 
        <Dialog open={!!connectingServerId}>
         <DialogContent className="sm:max-w-md bg-transparent border-none shadow-none flex items-center justify-center">
+            <DialogHeader className="sr-only">
+              <DialogTitle>Connecting to VPN</DialogTitle>
+              <DialogDescription>
+                Please wait while we establish a secure connection to the VPN server.
+              </DialogDescription>
+            </DialogHeader>
             <ConnectingAnimation />
         </DialogContent>
       </Dialog>
