@@ -6,11 +6,9 @@ export default function ConnectingAnimation() {
       <style jsx>{`
         .container {
           position: absolute;
-          top: 0;
-          left: 0;
           width: 100%;
           height: 100%;
-          animation: spin 8s linear infinite;
+          animation: spin 12s linear infinite;
         }
 
         @keyframes spin {
@@ -18,82 +16,57 @@ export default function ConnectingAnimation() {
           to { transform: rotate(360deg); }
         }
         
-        .center-orb {
+        .stone {
           position: absolute;
           top: 50%;
           left: 50%;
-          width: 80px;
-          height: 80px;
-          transform: translate(-50%, -50%);
+          width: 32px;
+          height: 32px;
           border-radius: 50%;
-          background: radial-gradient(circle, hsl(var(--primary) / 0.5) 0%, hsl(var(--background)) 70%);
-          box-shadow: 0 0 20px hsl(var(--primary) / 0.5), 0 0 40px hsl(var(--accent) / 0.3);
-          overflow: hidden;
+          transform-origin: 100px 0;
+          animation: pulse-stone 2s infinite alternate;
         }
 
-        .center-orb::after {
-          content: '';
-          position: absolute;
-          top: -20%;
-          left: -20%;
-          width: 140%;
-          height: 80%;
-          background: linear-gradient(to bottom, rgba(255,255,255,0.3), rgba(255,255,255,0));
-          transform: rotate(25deg);
+        @keyframes pulse-stone {
+          0% { transform: scale(0.9); opacity: 0.8; }
+          100% { transform: scale(1.1); opacity: 1; }
         }
+
+        .stone-1 { background-color: #9c27b0; box-shadow: 0 0 20px #9c27b0; transform: rotate(0deg) translateX(80px) rotate(0deg); animation-delay: 0s; } /* Power */
+        .stone-2 { background-color: #2196f3; box-shadow: 0 0 20px #2196f3; transform: rotate(60deg) translateX(80px) rotate(-60deg); animation-delay: -0.33s; } /* Space */
+        .stone-3 { background-color: #f44336; box-shadow: 0 0 20px #f44336; transform: rotate(120deg) translateX(80px) rotate(-120deg); animation-delay: -0.66s; } /* Reality */
+        .stone-4 { background-color: #ff9800; box-shadow: 0 0 20px #ff9800; transform: rotate(180deg) translateX(80px) rotate(-180deg); animation-delay: -1s; } /* Soul */
+        .stone-5 { background-color: #4caf50; box-shadow: 0 0 20px #4caf50; transform: rotate(240deg) translateX(80px) rotate(-240deg); animation-delay: -1.33s; } /* Time */
+        .stone-6 { background-color: #ffeb3b; box-shadow: 0 0 20px #ffeb3b; transform: rotate(300deg) translateX(80px) rotate(-300deg); animation-delay: -1.66s; } /* Mind */
         
-        .square {
-          position: absolute;
-          width: 16px;
-          height: 16px;
-          background-color: hsl(var(--primary));
-          box-shadow: 0 0 8px hsl(var(--primary)), 0 0 12px hsl(var(--primary));
-          animation: travel 4s linear infinite;
-          border-radius: 2px;
-        }
-
-        .square:nth-child(2) { animation-delay: -1s; background-color: hsl(var(--accent)); box-shadow: 0 0 8px hsl(var(--accent)), 0 0 12px hsl(var(--accent));}
-        .square:nth-child(3) { animation-delay: -2s; }
-        .square:nth-child(4) { animation-delay: -3s; background-color: hsl(var(--accent)); box-shadow: 0 0 8px hsl(var(--accent)), 0 0 12px hsl(var(--accent));}
-        
-        @keyframes travel {
-          0% { top: 50%; left: 0; transform: translate(-50%, -50%); opacity: 0; }
-          25% { opacity: 1; }
-          50% { top: 0; left: 50%; }
-          75% { opacity: 1; }
-          100% { top: 50%; left: 100%; opacity: 0;}
-        }
-
-        .glow-pulse {
+        .center-glow {
           position: absolute;
           top: 50%;
           left: 50%;
+          width: 60px;
+          height: 60px;
           transform: translate(-50%, -50%);
           border-radius: 50%;
-          filter: blur(40px);
-          width: 100%;
-          height: 100%;
-          background-color: hsl(var(--primary) / 0.2);
-          animation: pulse 4s infinite alternate;
-        }
-        
-        @keyframes pulse {
-          0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; }
-          100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+          background: radial-gradient(circle, hsla(0, 0%, 100%, 0.4) 0%, transparent 70%);
+          animation: center-pulse 2s infinite alternate;
         }
 
+        @keyframes center-pulse {
+            from { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }
+            to { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
       `}</style>
       
-      <div className="glow-pulse"></div>
-
       <div className="container">
-        <div className="square"></div>
-        <div className="square"></div>
-        <div className="square"></div>
-        <div className="square"></div>
+        <div className="stone stone-1"></div>
+        <div className="stone stone-2"></div>
+        <div className="stone stone-3"></div>
+        <div className="stone stone-4"></div>
+        <div className="stone stone-5"></div>
+        <div className="stone stone-6"></div>
       </div>
       
-      <div className="center-orb"></div>
+      <div className="center-glow"></div>
 
       <div className="absolute inset-0 flex items-center justify-center z-20">
         <p className="text-lg font-medium text-foreground tracking-widest animate-pulse">
