@@ -8,7 +8,7 @@ export default function Home() {
       <div className="container mx-auto px-4 py-8 md:py-12 relative z-10">
         <header className="text-center mb-8 md:mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-primary font-headline tracking-tight">
-            Surf VPN
+            Smurf Vpn
           </h1>
           <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
             Your secure and private gateway to the internet. Connect to one of our
@@ -19,7 +19,7 @@ export default function Home() {
         <VpnClient />
 
         <footer className="text-center mt-12 text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Surf VPN. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Smurf Vpn. All Rights Reserved.</p>
         </footer>
       </div>
     </main>
