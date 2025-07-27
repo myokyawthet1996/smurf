@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Steel Surf",
+  title: "Surf VPN",
   description: "Your secure and private gateway to the internet.",
 };
 
